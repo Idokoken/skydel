@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("${api.prefix}/admin/ingredient")
+@RequestMapping("${api.prefix}/admin/ingredients")
 public class IngredientController {
     @Autowired
     private IIngredientService ingredientService;
@@ -49,7 +49,7 @@ public class IngredientController {
         return new ResponseEntity<>(ingredientCategory, HttpStatus.OK);
     }
 
-    @GetMapping("/category/restaurant/{id}")
+    @GetMapping("/restaurant/{id}/category")
     public ResponseEntity<List<IngredientCategory>>getIngredientCategoryByRestaurantId(
             @PathVariable Integer id, @RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);

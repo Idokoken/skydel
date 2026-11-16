@@ -9,19 +9,28 @@ import ShopContextProvider from "./context/ShopContext.jsx";
 import RestaurantContextProvider from "./context/restaurant/RestaurantContext";
 import MenuContextProvider from "./context/menu/MenuContext.jsx";
 import CartContextProvider from "./context/cart/CartContext.jsx";
+import OrderContextProvider from "./context/order/OrderContext.jsx";
+import RestaurantOrderProvider from "./context/restaurantOrders/RestaurantOrderContext.jsx";
+import IngredientContextProvider from "./context/ingredients/IngredientContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Router>
-      <CartContextProvider>
-        <MenuContextProvider>
-          <RestaurantContextProvider>
-            <ShopContextProvider>
-              <App />
-            </ShopContextProvider>
-          </RestaurantContextProvider>
-        </MenuContextProvider>
-      </CartContextProvider>
+      <IngredientContextProvider>
+        <RestaurantOrderProvider>
+          <OrderContextProvider>
+            <CartContextProvider>
+              <MenuContextProvider>
+                <RestaurantContextProvider>
+                  <ShopContextProvider>
+                    <App />
+                  </ShopContextProvider>
+                </RestaurantContextProvider>
+              </MenuContextProvider>
+            </CartContextProvider>
+          </OrderContextProvider>
+        </RestaurantOrderProvider>
+      </IngredientContextProvider>
     </Router>
   </StrictMode>,
 );

@@ -49,7 +49,7 @@ public class CartController {
         Cart cart = cartService.findCartById(id);
         return new ResponseEntity<>(cart, HttpStatus.OK);
     }
-    @GetMapping("/user")
+    @GetMapping
     public ResponseEntity<Cart>getUserCart(@RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
         Cart cart = cartService.findCartByUserId(user.getId());

@@ -88,6 +88,31 @@ const MenuContextProvider = (props) => {
     }
   };
 
+  //   .....Get All Ingredient of menu Item.....
+  // const getAllIngredentOfMenuItem = async (reqData) => {
+  //   dispatch({ type: GET_MENU_ITEMS_BY_RESTAURANT_ID_REQUEST });
+  //   try {
+  //     const { data } = await api.get(
+  //       `/api/foods/restaurant/${reqData.restaurantId}?vegetarian=${reqData.vegetarian}
+  //       &nonveg=${reqData.nonveg}&seasonal=${reqData.seasonal}&food_category=${reqData.foodCategory}`,
+  //       {
+  //         headers: { Authorization: `Bearer ${reqData.jwt}` },
+  //       },
+  //     );
+  //     dispatch({
+  //       type: GET_MENU_ITEMS_BY_RESTAURANT_ID_SUCCESS,
+  //       payload: data,
+  //     });
+  //     console.log("Food menu items by restaurant", data);
+  //   } catch (error) {
+  //     dispatch({
+  //       type: GET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE,
+  //       payload: error,
+  //     });
+  //     console.log(error);
+  //   }
+  // };
+
   //   .....Update Food Menu Item Availability.....
   const updateMenuItemsAvailability = async ({ foodId, jwt }) => {
     dispatch({ type: UPDATE_MENU_ITEMS_AVAILABILITY_REQUEST });
@@ -117,13 +142,9 @@ const MenuContextProvider = (props) => {
   const deleteFoodAction = async ({ foodId, jwt }) => {
     dispatch({ type: DELETE_MENU_ITEM_REQUEST });
     try {
-      const { data } = await api.delete(
-        `/api/admin/food/${foodId}/status`,
-        {},
-        {
-          headers: { Authorization: `Bearer ${jwt}` },
-        },
-      );
+      const { data } = await api.delete(`/api/admin/food/${foodId}`, {
+        headers: { Authorization: `Bearer ${jwt}` },
+      });
       dispatch({
         type: DELETE_MENU_ITEM_SUCCESS,
         payload: foodId,

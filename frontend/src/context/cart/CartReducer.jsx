@@ -19,7 +19,12 @@ import {
   REMOVE_CARTITEM_FAILURE,
 } from "./CartActions";
 
-export const initialState = {};
+export const initialState = {
+  cart: null,
+  cartItems: [],
+  loading: false,
+  error: null,
+};
 
 export const CartReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -29,20 +34,51 @@ export const CartReducer = (state = initialState, action) => {
     case ADD_ITEM_TO_CART_REQUEST:
     case UPDATE_CARTITEM_REQUEST:
     case REMOVE_CARTITEM_REQUEST:
-      return {
-        loading: true,
-      };
+      return { ...state, loading: true, error: null };
 
     case FIND_CART_SUCCESS:
-      return { loading: false };
+    case CLEAR_CART_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        cart: action.payload,
+        cartItems: action.payload.items,
+      };
+
+    case ADD_ITEM_TO_CART_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        cartItems: [action.payload, ...state, cartItems],
+      };
+
+    case UPDATE_CARTITEM_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        cartItems: state.cartItems.map((item) =>
+          item.id === action.payload.id ? action.payload : item,
+        ),
+      };
+
+    case REMOVE_CARTITEM_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        cartItems: state.cartItems.filter((item) => item.id !== action.payload),
+      };
 
     case FIND_CART_FAILURE:
-    case CLEAR_CART_FAILURE:
-    case GET_ALL_CART_ITEMS_FAILURE:
-    case ADD_ITEM_TO_CART_FAILURE:
+    // case CLEAR_CART_FAILURE:
+    // case GET_ALL_CART_ITEMS_FAILURE:
+    // case ADD_ITEM_TO_CART_FAILURE:
     case UPDATE_CARTITEM_FAILURE:
     case REMOVE_CARTITEM_FAILURE:
-      return { loading: false };
+      return { ...state, loading: false, error: action.payload };
+
+    case "LOGOUT":
+      localStorage.removeItem("jwt");
+      return { ...state, cartItems: [], cart: null, success: "logout success" };
 
     default:
       return state;

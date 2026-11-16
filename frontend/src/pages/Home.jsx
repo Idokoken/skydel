@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import Products from "../components/Products";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import styled from "styled-components";
 import MultiItemSliders from "../components/MultiItemSliders";
 import RestaurantCard from "../components/restaurant/RestaurantCard";
+// import { RestaurantContext } from "../context/restaurant/RestaurantContext";
 
 const Wrapper = styled.div`
   // min-height: 60vh;
@@ -29,6 +30,13 @@ const Wrapper = styled.div`
 function Home() {
   const retaurants = [1, 1, 1, 1, 1, 1, 1, 1];
 
+  // const { getAllRestaurants } = useContext(RestaurantContext);
+  // const token = localStorage.getItem("jwt");
+
+  useEffect(() => {
+    // getAllRestaurants(token);
+  }, []);
+
   return (
     <>
       {/* <Header /> */}
@@ -37,7 +45,7 @@ function Home() {
         <section className="banner z-50 relative flex flex-col justify-center items-center">
           <div className="w-[50vw] z-10 text-center">
             <p className="text-2xl lg:text-6xl font-bold z-10 py-5">
-              Skydel Food & and Parcel
+              Skydel Food and Parcel
             </p>
             <p className="text-gray-300 text-xl z-10 lg:text-4xl">
               Taste the Convinence: Your Meal Delivered Fresh and Fast
