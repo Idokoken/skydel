@@ -16,7 +16,7 @@ public class CreateRestaurantRequest {
     private String cuisineType;
     private Address address;
     private ContactInformation contactInformation;
-    private List<Image> images;
+    private List<String> images;
     private String openingHour;
     private String closingHour;
     private LocalDateTime registration;

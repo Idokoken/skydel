@@ -39,13 +39,11 @@ public class IngredientController {
     }
 
     @GetMapping("/category/{id}")
-    public ResponseEntity<IngredientCategory> getIngredientCategoryById(@RequestBody IngredientCategory ingredientCat,
-                                                                 @PathVariable Integer restaurantId,
+    public ResponseEntity<IngredientCategory> getIngredientCategoryById(@PathVariable Integer id,
                                                                  @RequestHeader("Authorization") String jwt)
             throws Exception{
         User user = userService.findUserByJwtToken(jwt);
-        IngredientCategory ingredientCategory = ingredientService.createIngredientCategory(
-                ingredientCat.getName(), restaurantId);
+        IngredientCategory ingredientCategory = ingredientService.findIngredientCategoryById(id);
         return new ResponseEntity<>(ingredientCategory, HttpStatus.OK);
     }
 
@@ -69,8 +67,7 @@ public class IngredientController {
     }
 
     @GetMapping("/item/{id}")
-    public ResponseEntity<IngredientsItem> getIngredientsItemById(@RequestBody IngredientsItem item,
-                                                                @PathVariable Integer id,
+    public ResponseEntity<IngredientsItem> getIngredientsItemById(@PathVariable Integer id,
                                                                 @RequestHeader("Authorization") String jwt)
             throws Exception{
         User user = userService.findUserByJwtToken(jwt);

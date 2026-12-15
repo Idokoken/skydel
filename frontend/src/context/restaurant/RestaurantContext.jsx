@@ -69,15 +69,15 @@ const RestaurantContextProvider = (props) => {
   };
 
   //   ----- Get Restaurants By ID-----
-  const getRestaurantById = async (reqData) => {
+  const getRestaurantById = async ({ jwt, id }) => {
     dispatch({ type: GET_RESTAURANT_BY_ID_REQUEST });
     try {
-      const { data } = await api.get(`/api/restaurants/${reqData.id}`, {
-        headers: { Authorization: `Bearer ${reqData.jwt}` },
+      const { data } = await api.get(`/api/restaurants/${id}`, {
+        headers: { Authorization: `Bearer ${jwt}` },
       });
 
-      dispatch({ type: GET_RESTAURANT_BY_USER_ID_SUCCESS, payload: data });
-      console.log("Get Restaurant by ID", data);
+      dispatch({ type: GET_RESTAURANT_BY_ID_SUCCESS, payload: data });
+      // console.log("Get Restaurant by ID", data);
     } catch (error) {
       dispatch({
         type: GET_RESTAURANT_BY_ID_FAILURE,
@@ -96,7 +96,7 @@ const RestaurantContextProvider = (props) => {
       });
 
       dispatch({ type: CREATE_RESTAURANT_SUCCESS, payload: data });
-      console.log("Restaurant ceated successfully", data);
+      console.log("Restaurant Created Successfully", data);
     } catch (error) {
       dispatch({
         type: CREATE_RESTAURANT_FAILURE,
@@ -261,15 +261,15 @@ const RestaurantContextProvider = (props) => {
   };
 
   //   ----- Get Restaurants Category -----
-  const GetRestaurantsCategory = async ({ jwt, id }) => {
+  const GetRestaurantsCategory = async ({ jwt, restaurantId }) => {
     dispatch({ type: GET_RESTAURANTS_CATEGORY_REQUEST });
     try {
-      const resp = await api.get(`/api/category/restaurant/${id}`, data, {
+      const resp = await api.get(`/api/category/restaurant/${restaurantId}`, {
         headers: { Authorization: `Bearer ${jwt}` },
       });
 
       dispatch({ type: GET_RESTAURANTS_CATEGORY_SUCCESS, payload: resp.data });
-      console.log("Get Restaurant Category", resp.data);
+      // console.log("Get Restaurant Category", resp.data);
     } catch (error) {
       dispatch({
         type: GET_RESTAURANTS_CATEGORY_FAILURE,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import {
   Divider,
   FormControl,
@@ -11,21 +11,59 @@ import {
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import MenuCard from "./MenuCard";
+import { ShopContext } from "../../context/ShopContext";
+import { useNavigate, useParams } from "react-router-dom";
+import { RestaurantContext } from "../../context/restaurant/RestaurantContext";
+import { MenuContext } from "../../context/menu/MenuContext";
 
-const categories = ["Pizza", "Bryani", "Burger", "Chicen ", "Rice"];
-const foodType = [
+// const categories = ["Pizza", "Bryani", "Burger", "Chicen ", "Rice"];
+const foodTypes = [
   { label: "all", value: "all" },
   { label: "vagetarian", value: "vegetarian only" },
   { label: "Non-vegetarian", value: "non-vegetarian" },
-  { label: "Seasonal", value: "Seasonal" },
+  { label: "Seasonal", value: "seasonal" },
 ];
 const menu = [1, 1, 1, 1, 1];
 
 function RestaurantDetails() {
   const [foodType, setFoodType] = useState("all");
+  const { addToFavorite, favorites } = useContext(ShopContext);
+  const { restaurant, getRestaurantById, GetRestaurantsCategory, categories } =
+    useContext(RestaurantContext);
+  const { menuItems, getMenuItemsByRestaurantId } = useContext(MenuContext);
+  const navigate = useNavigate();
+  const jwt = localStorage.getItem("jwt");
+
+  const [selectedCategory, setSelectdCategory] = useState("");
+
+  const { id, city } = useParams();
+
   const handleFilter = (e) => {
+    setFoodType(e.target.value);
     console.log(e.target.value, e.target.name);
   };
+  const handleFilterCategory = (e, value) => {
+    setSelectdCategory(value);
+    console.log(e.target.value, e.target.name, value);
+  };
+
+  useEffect(() => {
+    getRestaurantById({ jwt, id });
+    GetRestaurantsCategory({ jwt, restaurantId: id });
+  }, []);
+
+  useEffect(() => {
+    getMenuItemsByRestaurantId({
+      jwt,
+      restaurantId: id,
+      vegetarian: foodType === "vegetarian",
+      nonveg: foodType === "non_vegetarian",
+      seasonal: foodType === "seasonal",
+      foodCategory: selectedCategory,
+    });
+  }, [selectedCategory, foodType]);
+
+  // console.log(menuItems);
 
   return (
     <div className="px-5 lg:px-20">
@@ -34,17 +72,12 @@ function RestaurantDetails() {
           Home/Indian/Bento Fast Food
         </h3>
         <div className="pt-3 pb-5">
-          <h1 className="text-4xl font-semibold">Bento Indian Kitecken</h1>
-          <p className="text-gray-500 mt-1">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis
-            eveniet quia fugiat itaque quam. Aut mollitia dicta sequi alias
-            placeat. Rerum unde perferendis architecto provident quam aspernatur
-            odit deleniti id.
-          </p>
+          <h1 className="text-4xl font-semibold">{restaurant?.name}</h1>
+          <p className="text-gray-500 mt-1">{restaurant?.description}</p>
           <div className="space-y-3 mt-3">
             <p className="text-gray-500 flex items-center gap-3">
               <LocationOnIcon />
-              <span>Kado Estate, Abuja Nigeria</span>
+              {/* <span>{restaurant.address?.city}</span> */}
             </p>
             <p className="text-gray-500 flex items-center gap-3">
               <CalendarTodayIcon />
@@ -56,15 +89,15 @@ function RestaurantDetails() {
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <img
-                src="https://res.cloudinary.com/dmb6bzbfi/image/upload/v1733369870/pillars/ektq1enls3jhawc7n7bu.jpg"
-                alt=""
+                src={restaurant?.images?.[0]}
+                alt={restaurant?.name}
                 className="w-full h-[40vh] object-cover"
               />
             </Grid>
             <Grid item xs={12} lg={6}>
               <img
-                src="https://res.cloudinary.com/dmb6bzbfi/image/upload/v1733369870/pillars/ektq1enls3jhawc7n7bu.jpg"
-                alt=""
+                src={restaurant?.images?.[1]}
+                alt={restaurant?.name}
                 className="w-full h-[40vh] object-cover"
               />
             </Grid>
@@ -82,7 +115,7 @@ function RestaurantDetails() {
       <section className="pt-[2rem] lg:flex relative">
         <div className="space-y-10 lg:w-[20%] filter">
           <div className="box space-y-5 lg:sticky top-28 p-5 shadow-md">
-            {/* <div className="">
+            <div className="">
               <Typography variant="h5" sx={{ paddingBottom: "1rem" }}>
                 Food Type
               </Typography>
@@ -94,7 +127,7 @@ function RestaurantDetails() {
                   value={foodType}
                   onChange={handleFilter}
                 >
-                  {foodType.map((item, id) => (
+                  {foodTypes.map((item, id) => (
                     <FormControlLabel
                       key={id}
                       value={item.value}
@@ -104,7 +137,7 @@ function RestaurantDetails() {
                   ))}
                 </RadioGroup>
               </FormControl>
-            </div> */}
+            </div>
 
             <Divider />
             <div className="">
@@ -115,16 +148,16 @@ function RestaurantDetails() {
                 <RadioGroup
                   className="py-10 space-y-5"
                   Component={"filedset"}
-                  name="food_type"
-                  value={foodType}
-                  onChange={handleFilter}
+                  name="food_category"
+                  value={selectedCategory}
+                  onChange={handleFilterCategory}
                 >
                   {categories.map((item, id) => (
                     <FormControlLabel
                       key={id}
-                      value={item}
+                      value={item.name}
                       control={<Radio />}
-                      label={item}
+                      label={item.name}
                     />
                   ))}
                 </RadioGroup>
@@ -133,8 +166,8 @@ function RestaurantDetails() {
           </div>
         </div>
         <div className="space-y-5 lg:w-[80%] lg:pl-10 filter">
-          {menu.map((item, id) => (
-            <MenuCard key={id} />
+          {menuItems?.map((item, id) => (
+            <MenuCard key={id} item={item} />
           ))}
         </div>
       </section>

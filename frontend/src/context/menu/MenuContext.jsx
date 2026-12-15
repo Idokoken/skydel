@@ -17,6 +17,7 @@ import {
   UPDATE_MENU_ITEMS_AVAILABILITY_FAILURE,
 } from "./MenuActions";
 import { initialState, MenuReducer } from "./MenuReducer";
+import { api, BASE_URL } from "../../config/API";
 
 export const MenuContext = createContext();
 
@@ -43,7 +44,7 @@ const MenuContextProvider = (props) => {
   };
 
   //   .....Get Menu Item By Restaurant ID.....
-  const getMenuItemsByRestaurantId = async ({ reqData }) => {
+  const getMenuItemsByRestaurantId = async (reqData) => {
     dispatch({ type: GET_MENU_ITEMS_BY_RESTAURANT_ID_REQUEST });
     try {
       const { data } = await api.get(
@@ -57,7 +58,7 @@ const MenuContextProvider = (props) => {
         type: GET_MENU_ITEMS_BY_RESTAURANT_ID_SUCCESS,
         payload: data,
       });
-      console.log("Food menu items by restaurant", data);
+      // console.log("Food menu items by restaurant", data);
     } catch (error) {
       dispatch({
         type: GET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE,

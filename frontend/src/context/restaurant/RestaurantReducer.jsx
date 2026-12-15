@@ -43,7 +43,7 @@ import {
 export const initialState = {
   restaurants: [],
   usersRestaurant: null,
-  resstaurant: null,
+  restaurant: null,
   loading: false,
   error: null,
   events: [],
@@ -82,7 +82,7 @@ export const RestaurantReducer = (state = initialState, action) => {
     case UPDATE_RESTAURANT_SUCCESS:
       return { ...state, loading: false, userRestaurant: action.payload };
 
-    case DELETE_RESTAURANT_SUCCES:
+    case DELETE_RESTAURANT_SUCCESS:
       return {
         ...state,
         error: null,

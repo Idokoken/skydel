@@ -13,9 +13,9 @@ public class CreateFoodRequest {
     private String description;
     private Long price;
     private Category category;
-    private List<ImageDto> images;
+    private List<String> images;
     private Integer restaurantId;
     private boolean vegetarian;
     private boolean seasonal;
-    private List<IngredientsItem>ingredientsItems;
+    private List<IngredientsItem>ingredients;
 }

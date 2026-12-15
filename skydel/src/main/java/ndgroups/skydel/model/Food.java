@@ -32,8 +32,6 @@ public class Food {
     )
     @OrderColumn(name = "position")
     private List<String>images;
-//    @OneToMany(mappedBy = "food", cascade = CascadeType.ALL, orphanRemoval = true)
-//    private List<Image> images;
     private boolean  isAvailable;
     @ManyToOne
     private Restaurant restaurant;

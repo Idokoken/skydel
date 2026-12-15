@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 import styled from "styled-components";
 import MultiItemSliders from "../components/MultiItemSliders";
 import RestaurantCard from "../components/restaurant/RestaurantCard";
-// import { RestaurantContext } from "../context/restaurant/RestaurantContext";
+import { RestaurantContext } from "../context/restaurant/RestaurantContext";
 
 const Wrapper = styled.div`
   // min-height: 60vh;
@@ -28,14 +28,16 @@ const Wrapper = styled.div`
 `;
 
 function Home() {
-  const retaurants = [1, 1, 1, 1, 1, 1, 1, 1];
+  // const restaurants = [1, 1, 1, 1, 1, 1, 1, 1];
 
-  // const { getAllRestaurants } = useContext(RestaurantContext);
-  // const token = localStorage.getItem("jwt");
+  const { getAllRestaurants, restaurants } = useContext(RestaurantContext);
+  const jwt = localStorage.getItem("jwt");
 
   useEffect(() => {
-    // getAllRestaurants(token);
+    getAllRestaurants(jwt);
   }, []);
+
+  console.log(restaurants);
 
   return (
     <>
@@ -52,7 +54,7 @@ function Home() {
             </p>
           </div>
           <div className="cover absolute top-0 right-0 left-0"></div>
-          <div className="fadout"></div>
+          <div className="fadeout"></div>
         </section>
 
         <section className="topmeal-section p-10 lg:py-10 lg:px-20">
@@ -67,8 +69,8 @@ function Home() {
             Order from our handpicked Favourites
           </h1>
           <div className="flex flex-wrap justify-around items-center gap-5">
-            {retaurants.map((item, i) => (
-              <RestaurantCard key={i} />
+            {restaurants.map((item, i) => (
+              <RestaurantCard key={i} item={item} />
             ))}
           </div>
         </section>

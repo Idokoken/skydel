@@ -9,6 +9,7 @@ import ndgroups.skydel.service.Interface.IFoodService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -24,11 +25,12 @@ public class FoodService implements IFoodService {
         food.setFoodCategory(category);
         food.setRestaurant(restaurant);
         food.setDescription(request.getDescription());
-//        food.setImages(request.getImages());
+        food.setImages(request.getImages());
         food.setName(request.getName());
         food.setPrice(request.getPrice());
-        food.setIngredients(request.getIngredientsItems());
+        food.setIngredients(request.getIngredients());
         food.setSeasonal(request.isSeasonal());
+        food.setCreationDate(new Date());
         food.setVegetarian(request.isVegetarian());
 
         Food savedFood = foodRepository.save(food);
@@ -119,10 +121,10 @@ public class FoodService implements IFoodService {
         food.setDescription(updateFoodRequest.getDescription());
         food.setPrice(updateFoodRequest.getPrice());
         food.setFoodCategory(updateFoodRequest.getCategory());
-//        food.setImages(updateFoodRequest.getImages());
+        food.setImages(updateFoodRequest.getImages());
         food.setSeasonal(updateFoodRequest.isSeasonal());
         food.setVegetarian(updateFoodRequest.isVegetarian());
-        food.setIngredients(updateFoodRequest.getIngredientsItems());
+        food.setIngredients(updateFoodRequest.getIngredients());
     }
     return foodRepository.save(food);
     }

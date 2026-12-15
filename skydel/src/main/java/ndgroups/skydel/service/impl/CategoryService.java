@@ -32,7 +32,7 @@ public class CategoryService implements ICategoryService {
     @Override
     public List<Category> findCategoryByRestaurantId(Integer id) throws Exception {
         Restaurant restaurant = restaurantService.getRestaurantByUserId(id);
-        return categoryRepository.findByRestaurantId(restaurant.getId());
+        return categoryRepository.findByRestaurantId(id);
     }
 
     @Override

@@ -28,11 +28,12 @@ public class CategoryController {
         return new ResponseEntity<>(category, HttpStatus.CREATED);
     }
 
-    @GetMapping("/restaurant")
-    public ResponseEntity<List<Category>>findCategoryByRestaurantId(@RequestHeader("Authorization") String jwt)
+    @GetMapping("/restaurant/{id}")
+    public ResponseEntity<List<Category>>findCategoryByRestaurantId(@RequestHeader("Authorization") String jwt,
+                                                                    @PathVariable Integer id)
             throws Exception {
         User user = userService.findUserByJwtToken(jwt);
-        List<Category> categories = categoryService.findCategoryByRestaurantId(user.getId());
+        List<Category> categories = categoryService.findCategoryByRestaurantId(id);
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 

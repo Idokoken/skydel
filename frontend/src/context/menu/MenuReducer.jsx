@@ -74,7 +74,7 @@ export const MenuReducer = (state = initialState, action) => {
       };
 
     case CREATE_MENU_ITEM_FAILURE:
-    case ET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE:
+    case GET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE:
     case DELETE_MENU_ITEM_FAILURE:
     case SEARCH_MENU_ITEM_FAILURE:
     case UPDATE_MENU_ITEMS_AVAILABILITY_FAILURE:

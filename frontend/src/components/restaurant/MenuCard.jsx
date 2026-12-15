@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Button,
   Typography,
@@ -10,6 +10,7 @@ import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { categorizeIngredients } from "../util/CategorizeIngredients";
 
 const demo = [
   {
@@ -22,10 +23,32 @@ const demo = [
   },
 ];
 
-function MenuCard() {
-  const handleCheckBoxChange = (value) => {
+function MenuCard({ item }) {
+  const [selectedIngredients, setSelectedIngredients] = useState([]);
+
+  const handleAddItemToCart = () => {
+    const reqData = {
+      token: localStorage.getItem("jwt"),
+      cartItem: {
+        menuItemId: item.id,
+        quantity: 1,
+        ingredients: selectedIngredients,
+      },
+    };
+    return null;
+  };
+
+  const handleCheckBoxChange = (itemName) => {
+    if (selectedIngredients.includes(itemName)) {
+      setSelectedIngredients(
+        selectedIngredients.filter((item) => item !== itemName),
+      );
+    } else {
+      setSelectedIngredients([...selectedIngredients, itemName]);
+    }
     console.log("value");
   };
+
   return (
     <div>
       <Accordion>
@@ -38,13 +61,13 @@ function MenuCard() {
             <div className="lg:flex items-center lg:gap-5">
               <img
                 className="w-[7rem] h-[7rem] object-cover"
-                src="https://res.cloudinary.com/dmb6bzbfi/image/upload/v1733369870/pillars/ektq1enls3jhawc7n7bu.jpg"
+                src={item.images[0]}
                 alt=""
               />
               <div className="space-y-1 lg:space-5 lg:max-w-2xl">
-                <p className="font-semibold text-xl">Burger</p>
-                <p>$499</p>
-                <p className="">Nice Food</p>
+                <p className="font-semibold text-xl">{item.name}</p>
+                <p>${item.price}</p>
+                <p className="">{item.description}</p>
               </div>
             </div>
           </div>
@@ -52,20 +75,26 @@ function MenuCard() {
         <AccordionDetails>
           <form action="">
             <div className="flex gap-5 flex-wrap">
-              {demo.map((item, i) => (
-                <div key={i}>
-                  <p>{item.category}</p>
-                  {item.ingredients.map((ingr, id) => (
-                    <FormGroup key={id}>
-                      <FormControlLabel
-                        onChange={() => handleCheckBoxChange(ingr)}
-                        control={<Checkbox />}
-                        label={ingr}
-                      />
+              {Object.keys(categorizeIngredients(item.ingredients)).map(
+                (category, i) => (
+                  <div key={i}>
+                    <p>{category}</p>
+
+                    <FormGroup>
+                      {categorizeIngredients(item.ingredients)[category].map(
+                        (ingr, id) => (
+                          <FormControlLabel
+                            key={ingr.name}
+                            onChange={() => handleCheckBoxChange(ingr)}
+                            control={<Checkbox />}
+                            label={ingr.name}
+                          />
+                        ),
+                      )}
                     </FormGroup>
-                  ))}
-                </div>
-              ))}
+                  </div>
+                ),
+              )}
             </div>
             <div className="pt-5">
               <Button type="submit" variant="contained" disabled={false}>

@@ -34,7 +34,7 @@ public class RestaurantService implements IRestaurantService {
         restaurant.setAddress(address);
         restaurant.setCuisineType(req.getCuisineType());
         restaurant.setContactInformation(req.getContactInformation());
-//        restaurant.setImages(req.getImages());
+        restaurant.setImages(req.getImages());
         restaurant.setOpeningHour(req.getOpeningHour());
         restaurant.setClosingHour(req.getClosingHour());
         restaurant.setRegistration(LocalDateTime.now());

@@ -25,11 +25,11 @@ public class FoodController {
 
     @GetMapping("/restaurant/{restaurantId}")
     public ResponseEntity<List<Food>>getRestaurantFoods(@PathVariable Integer restaurantId,
-                                                        @RequestParam boolean isVegetarian,
-                                                        @RequestParam boolean isNonVeg,
-                                                        @RequestParam boolean isSeasonal,
+                                                        @RequestParam(required = false) boolean vegetarian,
+                                                        @RequestParam(required = false) boolean nonveg,
+                                                        @RequestParam(required = false) boolean seasonal,
                                                         @RequestParam(required = false) String foodCategory){
-        List<Food>foods = foodService.getRestaurantFoods(restaurantId, isVegetarian, isNonVeg, isSeasonal,
+        List<Food>foods = foodService.getRestaurantFoods(restaurantId, vegetarian, nonveg, seasonal,
                 foodCategory);
         return new ResponseEntity<>(foods, HttpStatus.OK);
     }
