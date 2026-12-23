@@ -20,6 +20,7 @@ import {
   REMOVE_CARTITEM_FAILURE,
 } from "./CartActions";
 import { CartReducer, initialState } from "./CartReducer";
+import { api } from "../../config/API.jsx";
 
 export const CartContext = createContext();
 

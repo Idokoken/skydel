@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Button,
   Typography,
@@ -11,6 +11,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { categorizeIngredients } from "../util/CategorizeIngredients";
+import { CartContext } from "../../context/cart/CartContext";
 
 const demo = [
   {
@@ -25,18 +26,7 @@ const demo = [
 
 function MenuCard({ item }) {
   const [selectedIngredients, setSelectedIngredients] = useState([]);
-
-  const handleAddItemToCart = () => {
-    const reqData = {
-      token: localStorage.getItem("jwt"),
-      cartItem: {
-        menuItemId: item.id,
-        quantity: 1,
-        ingredients: selectedIngredients,
-      },
-    };
-    return null;
-  };
+  const { addItemToCart } = useContext(CartContext);
 
   const handleCheckBoxChange = (itemName) => {
     if (selectedIngredients.includes(itemName)) {
@@ -46,8 +36,23 @@ function MenuCard({ item }) {
     } else {
       setSelectedIngredients([...selectedIngredients, itemName]);
     }
-    console.log("value");
   };
+
+  const handleAddItemToCart = (e) => {
+    e.preventDefault();
+    const reqData = {
+      token: localStorage.getItem("jwt"),
+      cartItem: {
+        foodId: item.foodId,
+        quantity: 1,
+        ingredients: selectedIngredients,
+      },
+    };
+    addItemToCart(reqData);
+    console.log("req data", reqData);
+  };
+
+  // console.log(item.foodId);
 
   return (
     <div>
@@ -73,7 +78,7 @@ function MenuCard({ item }) {
           </div>
         </AccordionSummary>
         <AccordionDetails>
-          <form action="">
+          <form onSubmit={handleAddItemToCart}>
             <div className="flex gap-5 flex-wrap">
               {Object.keys(categorizeIngredients(item.ingredients)).map(
                 (category, i) => (
@@ -85,7 +90,7 @@ function MenuCard({ item }) {
                         (ingr, id) => (
                           <FormControlLabel
                             key={ingr.name}
-                            onChange={() => handleCheckBoxChange(ingr)}
+                            onChange={() => handleCheckBoxChange(ingr.name)}
                             control={<Checkbox />}
                             label={ingr.name}
                           />
@@ -97,7 +102,12 @@ function MenuCard({ item }) {
               )}
             </div>
             <div className="pt-5">
-              <Button type="submit" variant="contained" disabled={false}>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={false}
+                // onClick={handleAddItemToCart}
+              >
                 {true ? "Add to Cart" : "Out of Stock"}
               </Button>
             </div>

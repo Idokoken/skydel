@@ -49,7 +49,7 @@ export const CartReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        cartItems: [action.payload, ...state, cartItems],
+        cartItems: [...state, cartItems, action.payload],
       };
 
     case UPDATE_CARTITEM_SUCCESS:

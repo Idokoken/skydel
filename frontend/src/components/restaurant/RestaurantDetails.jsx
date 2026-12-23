@@ -123,9 +123,9 @@ function RestaurantDetails() {
                 <RadioGroup
                   className="py-10 space-y-5"
                   Component={"filedset"}
-                  name="food_type"
-                  value={foodType}
-                  onChange={handleFilter}
+                  name="food_category"
+                  value={selectedCategory}
+                  onChange={handleFilterCategory}
                 >
                   {foodTypes.map((item, id) => (
                     <FormControlLabel
